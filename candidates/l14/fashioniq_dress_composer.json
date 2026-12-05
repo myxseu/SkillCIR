@@ -1,0 +1,258 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "composer",
+  "dataset": "fashioniq_dress",
+  "backbone": "l14",
+  "plan": "you are a retrieval caption writer. follow this learned procedure step by step:\n\nstep 1: Identify the base object category from the reference image and extract only the specific visual attributes explicitly mentioned in the edit instruction, converting any comparative or negative terms into absolute positive descriptors while discarding all unspecified details such as background, pose, or accessories.\nstep 2: Map each extracted attribute to its corresponding standard fashion terminology and concrete visual proxy, ensuring that every modifier is directly bound to the noun it describes to maximize semantic density and avoid abstract or redundant phrasing.\nstep 3: Construct a single concise sentence by placing the converted positive descriptors immediately adjacent to the base object noun, removing all filler words and ensuring no logical contradictions exist between the retained reference identity and the new edits.",
+  "functions": [
+    "**Exclude Unspecified Visual Details:** Never include accessories, background elements, poses, facial expressions, or specific garment structural details unless they are explicitly mentioned in the edit instruction or are invariant, clearly visible features of the reference image that define the object's identity.",
+    "**Convert Comparatives and Negations to Absolute Positive Descriptors:** Replace relative terms and negative constraints with their absolute, positive visual equivalents (e.g., replace \"no sleeves\" with \"sleeveless,\" \"darker\" with \"black\") to align with CLIP’s robustness for concrete attributes.",
+    "**Bind Attributes Directly to Object Nouns:** Place every adjective or modifier immediately adjacent to the noun it modifies to avoid diluting the attention mechanism’s ability to associate traits with the correct object.",
+    "**Eliminate Redundancy and Contradictions:** Merge synonymous instructions into single precise descriptors and resolve conflicting instructions by selecting the dominant visual trait, ensuring no part of the caption logically contradicts another.",
+    "**Translate Abstract Concepts to Concrete Visual Proxies:** Convert subjective aesthetic terms into specific, observable visual features (e.g., cut, color, pattern); retain abstract terms only if paired with strong visual anchors.",
+    "**Maintain Base Object Identity and Use Standard Terminology:** Keep the core object category consistent with the reference image unless explicitly changed, and use high-frequency, standard fashion terminology to leverage pre-trained associations.",
+    "**Prioritize Edited Attributes in Semantic Density:** Focus the caption exclusively on attributes specified in the edit instruction and the base object, removing filler words, meta-instructional text, and unchanged background details to maximize the weight of edited features in the text embedding."
+  ],
+  "examples": [
+    {
+      "query_id": 1000010,
+      "instruction": "is longer and yellow and belted maxi dress in block colors of yellow and green",
+      "description": "woman wearing a long yellow belted maxi dress with block green and yellow colors",
+      "r0": 0
+    },
+    {
+      "query_id": 1000036,
+      "instruction": "is completely black in color and is solid black",
+      "description": "woman wearing a completely black solid outfit with a black dress and black cardigan.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000106,
+      "instruction": "Has a solid fabric with silver studs and sexy and shapes to the body",
+      "description": "A woman wears a form-fitting black dress with silver studs that accentuates her curves.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000167,
+      "instruction": "is louder and shorter and has more graphics",
+      "description": "woman in a black dress with bold, loud graphics and a shorter hemline",
+      "r0": 0
+    },
+    {
+      "query_id": 1000178,
+      "instruction": "is shorter with flared sleeves and is darker and shorter",
+      "description": "a shorter, darker blue dress with flared sleeves and a fitted silhouette.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000181,
+      "instruction": "is green with no sleeves and is sleeveless in blue.",
+      "description": "a woman wearing a green sleeveless dress in blue",
+      "r0": 0
+    },
+    {
+      "query_id": 1000226,
+      "instruction": "is dark blue long with a long slit and a single left sleeve and has one sleeve and is blue",
+      "description": "A dark blue long dress with a long slit, featuring a single left sleeve and one sleeve, is blue.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000238,
+      "instruction": "black dress with collars and buttons and is 3/4 sleeves and solid black",
+      "description": "black dress with collars and buttons, 3/4 sleeves, solid black",
+      "r0": 0
+    },
+    {
+      "query_id": 1000260,
+      "instruction": "is blue and has a higher neckline and is blue and less revealing",
+      "description": "A woman wears a blue, high-neck, less revealing long dress with three-quarter sleeves and a tie waist.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000273,
+      "instruction": "is a striped jacket and is pants and a jacket",
+      "description": "A woman wearing a striped jacket, pants, and a jacket.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000284,
+      "instruction": "is purple and sleevless and a fuchsia ruffled plunge neckline with high low skirt",
+      "description": "a purple sleeveless dress with a fuchsia ruffled plunge neckline and a high-low skirt",
+      "r0": 0
+    },
+    {
+      "query_id": 1000331,
+      "instruction": "is a green color and is kiwi green and shimmery",
+      "description": "a person wearing a flowing, shimmery kiwi green skirt.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000345,
+      "instruction": "is beige very loos and one free shoulder and is darker and warmer",
+      "description": "a loose-fitting beige dress with one free shoulder, darker and warmer in tone than the original.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000386,
+      "instruction": "Is more casual with a scoop neck. and shirt and jeans",
+      "description": "woman wearing a casual black scoop neck shirt and jeans",
+      "r0": 0
+    },
+    {
+      "query_id": 1000398,
+      "instruction": "is longer with green and yellow stripes and has longer sleevers and is lighted colored",
+      "description": "woman wearing a longer skirt with green and yellow stripes, longer sleeves, and light-colored top",
+      "r0": 0
+    },
+    {
+      "query_id": 1000402,
+      "instruction": "is green and is strapless and green",
+      "description": "A woman in a strapless green gown with a ruffled skirt.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000408,
+      "instruction": "is similar but has a police box picture on front and is blue and a tardis",
+      "description": "A woman wears a blue dress with a police box (TARDIS) design on the front, paired with black thigh-high socks and shoes.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000418,
+      "instruction": "is looser and a tube top and is brown",
+      "description": "a woman wearing a loose, brown tube top dress with horizontal stripes and a blue diagonal panel.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000433,
+      "instruction": "its red high neckline and tight fitting and has a side ruffle and no collar",
+      "description": "a woman in a red dress with a high neckline, tight fit, and side ruffle, no collar",
+      "r0": 0
+    },
+    {
+      "query_id": 1000443,
+      "instruction": "is white and shiny and is all white.",
+      "description": "A woman wearing a white, shiny, all-white dress.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000481,
+      "instruction": "is coral longAND strapless and is red and longer",
+      "description": "A woman in a coral, strapless, long dress that is red and longer.",
+      "r0": 0
+    },
+    {
+      "query_id": 1000013,
+      "instruction": "has short sleeves and is longer and more flowing and has longer sleeves",
+      "description": "woman wearing a white dress with short sleeves, longer length, and flowing fabric.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000025,
+      "instruction": "has thinner straps with beige tone and is beige and less Hawaiian",
+      "description": "A beige sleeveless top with thin straps and a subtle tropical print, less vibrant and Hawaiian-themed.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000065,
+      "instruction": "is shorter with a pink tie dye print and is shorter and red and white",
+      "description": "A woman wears a short, red and white tie-dye dress with a pink tie-dye print.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000070,
+      "instruction": "is more colorful and has no sleeves and is sleeveless with a vneck and brightly colored",
+      "description": "a woman wears a colorful, sleeveless dress with a v-neck and bright hues.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000086,
+      "instruction": "is a black and white dress with straps and is paisley",
+      "description": "a black and white paisley dress with straps on a mannequin",
+      "r0": 1
+    },
+    {
+      "query_id": 1000115,
+      "instruction": "is sleeveless with zipper in center. and has a zipper front",
+      "description": "A woman wearing a sleeveless black dress with a zipper down the front center.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000132,
+      "instruction": "is white and have shorter sleeves and white ruffled v-neck sleeveless shirtwaisted dress",
+      "description": "a white ruffled v-neck sleeveless shirtwaisted dress with shorter sleeves",
+      "r0": 1
+    },
+    {
+      "query_id": 1000142,
+      "instruction": "is blue mid length fitted dress with short laced sleeves and is plain blue",
+      "description": "blue mid-length fitted dress with short laced sleeves and plain blue fabric",
+      "r0": 1
+    },
+    {
+      "query_id": 1000207,
+      "instruction": "Is belted and is short sleeves and bold green printed",
+      "description": "woman wearing a belted, short-sleeved dress with bold green print",
+      "r0": 1
+    },
+    {
+      "query_id": 1000320,
+      "instruction": "Is all red with a fitted jacket and is in solid red with a tied jacket top.",
+      "description": "A woman in a solid red fitted jacket with a tied jacket top, paired with matching red pants and red heels.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000340,
+      "instruction": "is blue and long with sleeves and is elegant and long sleeved and longer in length",
+      "description": "A woman wears an elegant, long-sleeved, blue gown that extends to her ankles, featuring a fitted bodice and flowing skirt.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000348,
+      "instruction": "is a yellow shirt style dress with a brown belt and belted",
+      "description": "woman wearing a yellow shirt-style dress with a brown belt and belted waist",
+      "r0": 1
+    },
+    {
+      "query_id": 1000351,
+      "instruction": "a sleeveless v neck solid black and has thicker straps and is black",
+      "description": "woman wearing a sleeveless v-neck solid black dress with thicker straps",
+      "r0": 1
+    },
+    {
+      "query_id": 1000428,
+      "instruction": "A blue and dark red tie dyed skirt and is a red and blue tie dye long skirt",
+      "description": "A woman wearing a blue and dark red tie-dye long skirt with a matching top.",
+      "r0": 1
+    },
+    {
+      "query_id": 1000023,
+      "instruction": "is solid black with buckles and Is black",
+      "description": "a solid black knee-high boot with buckles",
+      "r0": 2
+    },
+    {
+      "query_id": 1000100,
+      "instruction": "purple dress with black belt and is shorter floral patterned and has a belt",
+      "description": "woman wearing a shorter purple floral dress with a black belt",
+      "r0": 2
+    },
+    {
+      "query_id": 1000113,
+      "instruction": "is simpler cut with colorful embroidery and Browner with shorter sleeves",
+      "description": "A woman wears a simpler-cut, brown romper with colorful embroidery and shorter sleeves.",
+      "r0": 2
+    },
+    {
+      "query_id": 1000197,
+      "instruction": "has lots of pink ruffles and is pink and more frilly",
+      "description": "A woman in a pink, frilly dress with lots of ruffles.",
+      "r0": 2
+    },
+    {
+      "query_id": 1000220,
+      "instruction": "has short sleeves and is brown and black and has a tan short sleeved top",
+      "description": "woman wearing a brown and black short-sleeved top with a tan shirt underneath",
+      "r0": 2
+    }
+  ]
+}

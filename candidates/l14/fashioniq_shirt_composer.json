@@ -1,0 +1,258 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "composer",
+  "dataset": "fashioniq_shirt",
+  "backbone": "l14",
+  "plan": "you are a retrieval caption writer. follow this learned procedure step by step:\n\nstep 1: Identify the primary subject and the specific visual attribute targeted by the edit instruction, then replace any abstract comparative or negative terms with their concrete, positive visual equivalents (e.g., converting \"less casual\" to \"structured blazer\" or \"not red\" to \"blue\").\nstep 2: Select precise sub-category taxonomy for the main object and its modified attributes, ensuring clothing items are framed as being worn by a person, and bind these descriptors directly to their nouns using tight noun phrases while stripping away all references to the original image or edit history.\nstep 3: Assemble the final standalone description by combining the grounded subject, precise taxonomy, and positive visual states into a single concise sentence, removing syntactic noise and redundant modifiers to maximize information density.",
+  "functions": [
+    "**Translate Abstract Comparatives into Concrete Visual States:** Replace relative or subjective terms (e.g., \"more formal,\" \"different\") with specific, observable visual attributes that constitute the requested change. For vague instructions, use broad but visual descriptors; for core edited elements, provide a concrete, plausible visual anchor.",
+    "**Describe the Final State in Absolute Terms:** Eliminate all references to the original image, edit history, or comparative logic. Describe only the resulting visual appearance of the target image as if it were a standalone photograph.",
+    "**Bind Attributes Tightly to Nouns:** Place adjectives and modifiers immediately adjacent to the nouns they describe using direct noun phrases rather than detached prepositional phrases or relative clauses.",
+    "**Convert Negations to Positive Equivalents:** Avoid defining the target by what it lacks. Instead, use positive class labels or descriptors that imply the absence, or describe the resulting surface texture or state if a feature is removed.",
+    "**Use Precise Object Taxonomy:** Replace generic object labels with specific sub-category terms that carry strong visual priors to narrow the retrieval space effectively.",
+    "**Ground Clothing in Human Context:** Frame the description as a person wearing the item rather than describing the object in isolation to align with the dominant distribution of fashion imagery in training data.",
+    "**Eliminate Syntactic Noise and Redundancy:** Remove filler words, repetitive adjectives, and non-visual narrative fluff. Keep the caption concise and dense with high-information visual tokens."
+  ],
+  "examples": [
+    {
+      "query_id": 1005995,
+      "instruction": "Is darker in color and less aloha and is black and yellow with guitar pictures",
+      "description": "A person wears a dark black and yellow shirt with guitar patterns, less aloha style.",
+      "r0": 0
+    },
+    {
+      "query_id": 1005997,
+      "instruction": "grey got jesus shirt and has white letters on grey shirt",
+      "description": "grey t-shirt with white letters that say \"I Like Jesus\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1006001,
+      "instruction": "is darker and has more contrast and is similar but black in colour",
+      "description": "A black t-shirt with a dark silhouette of Bigfoot and the word \"BELIEVE\" in bold, high-contrast black lettering.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006003,
+      "instruction": "More black and simpler design and is black with a Drinking Team image on it",
+      "description": "A black t-shirt with a simpler design featuring a Drinking Team image.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006006,
+      "instruction": "is darker with an 'aero' graphic and is darker",
+      "description": "man wearing a darker t-shirt with an 'aero' graphic",
+      "r0": 0
+    },
+    {
+      "query_id": 1006007,
+      "instruction": "is a checkered pattern shirt and The desired item is black and white plaid",
+      "description": "man wearing a black and white plaid checkered pattern polo shirt",
+      "r0": 0
+    },
+    {
+      "query_id": 1006067,
+      "instruction": "has a gray color with a small logo and Desired item is grey and for The Avett Brothers",
+      "description": "A grey t-shirt with a small logo, designed for The Avett Brothers.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006070,
+      "instruction": "is darker with no zipper and is brown with black and tan stripes",
+      "description": "a person wearing a dark brown hooded sweatshirt with black and tan stripes, no zipper, and a front pocket.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006078,
+      "instruction": "is identical and is the same product",
+      "description": "black t-shirt with green neon-style \"Mercyful Fate\" logo",
+      "r0": 0
+    },
+    {
+      "query_id": 1006096,
+      "instruction": "The shirt is black in color with a white ghost. and is black with words",
+      "description": "A black t-shirt with a white ghost design and text printed on it.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006105,
+      "instruction": "is a black t-shirt and has a male face in white and has george carlin on it",
+      "description": "black t-shirt with a white male face and George Carlin printed on it",
+      "r0": 0
+    },
+    {
+      "query_id": 1006125,
+      "instruction": "The shirt is red with white writing that states Nurse. and is red and has white text",
+      "description": "A red shirt with white text that reads \"Nurse.\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1006128,
+      "instruction": "Is more revealing and red and is all red with low cut neck",
+      "description": "A man wears a revealing, all-red, low-cut neck t-shirt.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006143,
+      "instruction": "Is a white Salt Life tee shirt and is white and black with larger graphics",
+      "description": "A white Salt Life t-shirt with black and white graphics and larger design elements.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006146,
+      "instruction": "has more black and it is black with slightly different graphics",
+      "description": "person wearing a black t-shirt with the text \"KEEP CALM AND KILL ZOMBIES\" and red splatter graphics",
+      "r0": 0
+    },
+    {
+      "query_id": 1006147,
+      "instruction": "The shirt is blue with a baby with sunglasses. and Desired item is blue picturing a young child in sunglasses",
+      "description": "A blue shirt featuring a repeating pattern of a young child wearing sunglasses.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006154,
+      "instruction": "is yellow with a 'Your Wife' saying and is lighter",
+      "description": "A light yellow t-shirt with the text \"Your Wife\" printed on it.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006160,
+      "instruction": "is lighter and in a different language and is yellow with a Spanish word on the front",
+      "description": "A yellow t-shirt with the Spanish phrase \"¿ESTÁS ENOJADO?\" printed in lighter, bold white letters across the front.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006161,
+      "instruction": "has a pink color with text and is pink colored",
+      "description": "a man wearing a pink t-shirt with white text that reads \"M.O.M.S. Mothers of Marvelous Sons\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1006175,
+      "instruction": "Has a white skull and a yellow star. and has a white and yellow logo",
+      "description": "A man wears a black t-shirt with a white skull, a yellow star, and a white and yellow logo.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006181,
+      "instruction": "is blue long sleeve polo and is more casual and has breast pockets",
+      "description": "blue long sleeve polo shirt with breast pockets, casual style",
+      "r0": 0
+    },
+    {
+      "query_id": 1006190,
+      "instruction": "has a smaller graphic and no words and is looser fitting",
+      "description": "loose-fitting black t-shirt with a small pirate skull and crossbones graphic, no text",
+      "r0": 0
+    },
+    {
+      "query_id": 1006193,
+      "instruction": "is lighter and is grey with black text",
+      "description": "man wearing a light grey t-shirt with black text that says timberland",
+      "r0": 0
+    },
+    {
+      "query_id": 1006206,
+      "instruction": "Is colored black and has the words I'm hers with a gloved and black shirt with smaller graphic",
+      "description": "A man wearing a black shirt with the words \"I'm hers\" and a smaller graphic, paired with a gloved hand.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006224,
+      "instruction": "The shirt is white with an air force emblem. and has military theme and has winged graphic",
+      "description": "A person wears a white t-shirt featuring a military-themed air force emblem with winged graphics.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006227,
+      "instruction": "is a yellow polo and is yellow",
+      "description": "a man wearing a yellow adidas polo shirt with black stripes on the shoulders",
+      "r0": 0
+    },
+    {
+      "query_id": 1006237,
+      "instruction": "Has a logo of a person and sah a picture of John Wayne",
+      "description": "A man wears a black t-shirt featuring a graphic of a person with a logo and a picture of John Wayne.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006244,
+      "instruction": "is a black t-shirt with hand made with HIGH FIVE and is black with free high five hand on front",
+      "description": "black t-shirt with a high five hand print on the front",
+      "r0": 0
+    },
+    {
+      "query_id": 1006250,
+      "instruction": "has long sleeves and Has longer sleeves and army green",
+      "description": "orange t-shirt with jack-o'-lantern graphic, now featuring long sleeves and army green color",
+      "r0": 0
+    },
+    {
+      "query_id": 1006274,
+      "instruction": "has a Ford truck on it and is gray with a truck logo",
+      "description": "gray t-shirt with a Ford truck graphic and \"got bronco?\" text",
+      "r0": 0
+    },
+    {
+      "query_id": 1006280,
+      "instruction": "is grey in color and has darker font and is grey",
+      "description": "a grey t-shirt with darker grey font that reads \"THE MAN THE MYTH THE LEGEND PAPA\" in a circular design",
+      "r0": 0
+    },
+    {
+      "query_id": 1006281,
+      "instruction": "is lighter colored and is for an infant and is a white body suit",
+      "description": "a light-colored infant onesie with a small skull and crossbones print on the chest",
+      "r0": 0
+    },
+    {
+      "query_id": 1006282,
+      "instruction": "has more color and no sleeves and is red and a tank top",
+      "description": "a red tank top with a colorful graphic of a running horse and the text \"HORSEPOWER Mustang\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1006294,
+      "instruction": "is a black nickelback tee and Nickelback song group t-shirt in black and white",
+      "description": "black t-shirt featuring a black and white graphic of a man with the text \"HERE'S 5 CROSS YO LIP!\" and a Nickelback band reference.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006319,
+      "instruction": "Is green with a character logo under the words Boba Fett and is lighter",
+      "description": "A green t-shirt with a lighter character logo under the words Boba Fett.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006323,
+      "instruction": "is a grey t-shirt with Clark Kent motif and Are light grey",
+      "description": "grey t-shirt with Clark Kent motif and are light grey",
+      "r0": 0
+    },
+    {
+      "query_id": 1006328,
+      "instruction": "is blue and smaller and A bright blue shirt with words SIMPLE",
+      "description": "A bright blue t-shirt with the word \"SIMPLE\" printed on it.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006342,
+      "instruction": "The shirt is black with Dante's Inferno. and is darker",
+      "description": "A man wears a dark black short-sleeved shirt with a Dante's Inferno pattern.",
+      "r0": 0
+    },
+    {
+      "query_id": 1006347,
+      "instruction": "is a hat and is green and is a Green Bay Packers knit hat",
+      "description": "a mannequin wearing a green Green Bay Packers knit hat with a gray t-shirt and jeans",
+      "r0": 0
+    },
+    {
+      "query_id": 1006348,
+      "instruction": "is light pink with ducks on it and is juvenile and pink",
+      "description": "a light pink juvenile t-shirt with ducks printed on it",
+      "r0": 0
+    }
+  ]
+}

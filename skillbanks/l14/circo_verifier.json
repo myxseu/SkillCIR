@@ -1,0 +1,16 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "verifier",
+  "dataset": "circo",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "When an instruction specifies a relational attribute relative to the reference, the presence of that attribute in the candidate is sufficient for a match, even if the reference lacks the corresponding element.",
+    "When assessing whether a candidate is more filled than a reference, visible disorganization or poor lighting does not preclude a positive judgment if the spatial volume occupied by items is objectively greater.",
+    "When an instruction requires a subject to be stationary in a busy setting, motion blur in surrounding elements is interpreted as contextual evidence of activity rather than proof that the subject is moving.",
+    "When an instruction specifies a change in camera perspective alongside a content substitution, a candidate is valid even if the shift in viewpoint results in a background and composition that differ substantially from the reference.",
+    "When an instruction specifies a visual attribute for a composed retrieval, a candidate is valid if the target elements exhibit that attribute relative to the reference, even if environmental conditions alter their isolated appearance."
+  ],
+  "examples": [],
+  "source_sha256": "b0aaa6304d09455fc1d05a4167e04c4732c86a1d8c51a6ccb9ea6b5b98b91be7"
+}

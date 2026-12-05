@@ -1,0 +1,24 @@
+{
+  "description": "Frozen Stage-3 settings behind the AAAI-27 numbers. weight: RRF weight w selected on the offline learning queries (k = 1). image_mode/maxside: how the Verifier receives images at evaluation time.",
+  "target_model": "Qwen3-VL-8B-Instruct served as qwen3-vl-8b",
+  "clip": {
+    "b32": {"open_clip_model": "ViT-B-32", "pretrained": "laion2b_s34b_b79k", "file": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K/open_clip_model.safetensors", "sha256": "ac4f8c4b88af6d963118cbf40ad93176d092abbedfcb752601ae1866352656e6"},
+    "l14": {"open_clip_model": "ViT-L-14", "pretrained": "laion2b_s32b_b82k", "file": "laion/CLIP-ViT-L-14-laion2B-s32B-b82K/open_clip_pytorch_model.safetensors", "sha256": "7d129ed747e0ed53e82dfcc140382b51be66b56e6a9bdc3258afd2846e3bb019"}
+  },
+  "settings": {
+    "l14": {
+      "circo": {"weight": 2.0, "image_mode": "file", "maxside": 0},
+      "cirr": {"weight": 2.0, "image_mode": "b64", "maxside": 512},
+      "fashioniq_dress": {"weight": 5.0, "image_mode": "file", "maxside": 0},
+      "fashioniq_shirt": {"weight": 1.0, "image_mode": "file", "maxside": 0},
+      "fashioniq_toptee": {"weight": 6.5, "image_mode": "file", "maxside": 0}
+    },
+    "b32": {
+      "circo": {"weight": 4.5, "image_mode": "file", "maxside": 0},
+      "cirr": {"weight": 3.5, "image_mode": "file", "maxside": 0},
+      "fashioniq_dress": {"weight": 1.5, "image_mode": "file", "maxside": 0},
+      "fashioniq_shirt": {"weight": 8.5, "image_mode": "file", "maxside": 0},
+      "fashioniq_toptee": {"weight": 3.5, "image_mode": "file", "maxside": 0}
+    }
+  }
+}

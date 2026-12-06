@@ -1,0 +1,212 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "composer",
+  "dataset": "circo",
+  "backbone": "l14",
+  "plan": "you are a retrieval caption writer. follow this learned procedure step by step:\n\nstep 1: Identify the core subject object class from the reference image and isolate the specific visual attributes or elements explicitly mandated by the edit instruction, discarding all other descriptive details from the reference such as color, texture, brand, or incidental background objects.\nstep 2: Translate any abstract or relative concepts in the edit instruction into concrete, plausible visual descriptors that define the final static state, ensuring these new attributes are resolved into specific nouns or adjectives without using procedural language or comparative terms.\nstep 3: Construct a single declarative sentence using simple active syntax that places the identified core subject and its new concrete attributes in direct semantic proximity, generalizing the background to a high-level category and omitting any negated or removed elements entirely.",
+  "functions": [
+    "**Describe the Final Static State Only:** Describe only the visual elements present in the target image as if it were a standalone photograph, ignoring the edit process entirely. Never use procedural language (e.g., \"instead of,\" \"added\") or comparative terms.",
+    "**Exclude Unspecified Visual Details:** Do not include adjectives for color, texture, material, brand, or specific background objects unless they are explicitly required by the edit instruction. Assume all non-specified attributes are variable to maximize recall.",
+    "**Resolve Abstract Instructions into Concrete Visuals:** Translate abstract or relative instructions (e.g., \"modern style,\" \"natural background\") into specific, plausible visual descriptors (e.g., \"minimalist,\" \"outdoor foliage\") that align with the reference context. Avoid vague terms that lack strong visual anchors.",
+    "**Prioritize Positive Assertions Over Negation:** Frame the caption around what is present rather than what is absent. Avoid negative constraints and complex exclusionary clauses. If an object is removed, simply omit it; if a scene is empty, describe the visible space positively.",
+    "**Generalize Background and Context:** Use broad, high-level categories for background elements (e.g., \"kitchen,\" \"outdoors\") unless the instruction specifically targets the background. Remove specific, incidental background details from the reference image that are not part of the edit.",
+    "**Use Simple, Active Declarative Syntax:** Structure captions using direct Subject-Verb-Object patterns. Avoid passive voice, complex relative clauses, nested prepositional phrases, and meta-commentary. Keep sentences concise to ensure the text encoder’s attention mechanism focuses on core nouns and attributes.",
+    "**Bind Attributes Directly to Subjects:** Place edited attributes immediately adjacent to the objects they modify. Ensure clear semantic binding between the subject and its new state, avoiding dangling modifiers or syntactic structures that might associate an attribute with the wrong entity.",
+    "**Maintain Core Object Identity:** Retain the base object class from the reference image unless the instruction explicitly changes it. Do not substitute synonyms that shift the semantic cluster unnecessarily, but do not carry over specific descriptive details from the reference that are not part of the edit.",
+    "**Explicitly State Quantities and Counts:** When instructions involve numbers or plurality, use explicit numerals or clear quantifiers (e.g., \"two lamps,\" \"a crowd\") rather than relying on ambiguous pluralization or vague terms. Ensure the count matches the intended target exactly."
+  ],
+  "examples": [
+    {
+      "query_id": 15,
+      "instruction": "shows no phone and has birds in the background",
+      "description": "person taking photo of ocean cliffs with birds flying in background",
+      "r0": 0
+    },
+    {
+      "query_id": 24,
+      "instruction": "are on a scale, are fewer and the photo shows a plain background",
+      "description": "bananas on a scale, fewer in number, against a plain background",
+      "r0": 0
+    },
+    {
+      "query_id": 32,
+      "instruction": "is taken from the interior of a car",
+      "description": "two horses standing in a mountain meadow with cows, viewed from inside a car",
+      "r0": 0
+    },
+    {
+      "query_id": 71,
+      "instruction": "has two dogs and two cats",
+      "description": "two dogs and two cats in a kitchen",
+      "r0": 0
+    },
+    {
+      "query_id": 80,
+      "instruction": "is next to a bench and the photo is shot outdoors",
+      "description": "a vintage velvet sofa with ornate wooden frame sits next to a bench in an outdoor setting",
+      "r0": 0
+    },
+    {
+      "query_id": 87,
+      "instruction": "has a little bird instead of a cat",
+      "description": "a small bird sitting in a white bathroom sink instead of a cat",
+      "r0": 0
+    },
+    {
+      "query_id": 105,
+      "instruction": "is a woman and the umbrella is brighter",
+      "description": "a woman holds a brightly lit decorative umbrella against a clear blue sky",
+      "r0": 0
+    },
+    {
+      "query_id": 106,
+      "instruction": "has three people and a blue sky in the background",
+      "description": "two cyclists taking a selfie in a convex mirror with a third person visible in the background under a blue sky",
+      "r0": 0
+    },
+    {
+      "query_id": 116,
+      "instruction": "has a spray-painted design on the side and the photo has the same effect",
+      "description": "a red bus in motion with a spray-painted design on its side, captured with motion blur",
+      "r0": 0
+    },
+    {
+      "query_id": 132,
+      "instruction": "is more colorful and is placed next to a door",
+      "description": "A more colorful, intricately painted vase stands next to a door, leaning against a large pillar.",
+      "r0": 0
+    },
+    {
+      "query_id": 199,
+      "instruction": "is seen from behind and has a big clock in the background",
+      "description": "a bench viewed from behind with a large clock tower in the background",
+      "r0": 0
+    },
+    {
+      "query_id": 36,
+      "instruction": "are in the same number and in the shallows",
+      "description": "four people on horses standing in shallow water",
+      "r0": 0.5
+    },
+    {
+      "query_id": 163,
+      "instruction": "shows no bike and is taken from the top",
+      "description": "two people sitting on a bench from a top-down view with no bike visible",
+      "r0": 0.5
+    },
+    {
+      "query_id": 28,
+      "instruction": "has a bench and vegetables instead of fruits",
+      "description": "A cat sits beside a basket of vegetables on a bench against a textured wall.",
+      "r0": 1.3333333333333333
+    },
+    {
+      "query_id": 91,
+      "instruction": "has the same color and is in a bowl",
+      "description": "a black and white cat is in a bowl, same color as the cat",
+      "r0": 1.3333333333333333
+    },
+    {
+      "query_id": 51,
+      "instruction": "has only one person and is walking away from the camera",
+      "description": "one person walking away from the camera in the snow with an umbrella",
+      "r0": 1.6666666666666667
+    },
+    {
+      "query_id": 17,
+      "instruction": "has two of them and a beer instead of a coke",
+      "description": "A teddy bear sits beside two glasses of beer on a wooden table, next to a vase of yellow flowers.",
+      "r0": 2.0
+    },
+    {
+      "query_id": 54,
+      "instruction": "is shot from a different angle and the horses are white",
+      "description": "two white police horses with riders are seen from a different angle on a city street",
+      "r0": 2.0
+    },
+    {
+      "query_id": 59,
+      "instruction": "has a laptop in front of them",
+      "description": "A pregnant woman in a hospital bed smiles while holding her belly, with a laptop placed in front of her.",
+      "r0": 2
+    },
+    {
+      "query_id": 84,
+      "instruction": "is shot from the back and is set indoors",
+      "description": "two teddy bears sit on a stone bench reading a Disney magazine, viewed from behind, indoors with purple flowers blurred in the background.",
+      "r0": 2
+    },
+    {
+      "query_id": 92,
+      "instruction": "is next to a big boulder and the image is zoomed out",
+      "description": "A motorcycle is parked next to a big boulder on a coastal cliff, with a helmet nearby and a zoomed-out view showing the ocean and distant shoreline.",
+      "r0": 2.5
+    },
+    {
+      "query_id": 18,
+      "instruction": "has more boxes and they are on the grass",
+      "description": "pizza in a box with more boxes on the grass",
+      "r0": 2.75
+    },
+    {
+      "query_id": 168,
+      "instruction": "has two children instead of a cat",
+      "description": "two children sitting inside an open suitcase with clothes and a hat",
+      "r0": 3.0
+    },
+    {
+      "query_id": 202,
+      "instruction": "is shot from the front and has a brighter sky",
+      "description": "a row of white and red Scania trucks parked in a lot under a bright blue sky, viewed from the front",
+      "r0": 3
+    },
+    {
+      "query_id": 7,
+      "instruction": "is carrying fruit",
+      "description": "A person on a motorcycle is carrying a large sack of fruit.",
+      "r0": 3.3333333333333335
+    },
+    {
+      "query_id": 60,
+      "instruction": "has a red color and is only one, the photo has rocks in the background",
+      "description": "a single red bird stands on grass with rocks in the background.",
+      "r0": 4
+    },
+    {
+      "query_id": 97,
+      "instruction": "shows only one person",
+      "description": "a single person holding a pink umbrella in a crowd of pink umbrellas",
+      "r0": 4
+    },
+    {
+      "query_id": 113,
+      "instruction": "is only one, is heavily filled and is on a wooden counter",
+      "description": "a single heavily filled wine glass sits on a wooden counter",
+      "r0": 4.0
+    },
+    {
+      "query_id": 173,
+      "instruction": "has a black dog and snow",
+      "description": "a black dog playing with a frisbee in the snow",
+      "r0": 4.0
+    },
+    {
+      "query_id": 120,
+      "instruction": "is chocolate-flavored and is held by a hand",
+      "description": "a chocolate-flavored donut held in a hand, viewed from inside a car on a rainy day.",
+      "r0": 4.25
+    },
+    {
+      "query_id": 37,
+      "instruction": "is on grass and has one cat lying down on it",
+      "description": "a wooden bench on grass with one cat lying down on it",
+      "r0": 4.428571428571429
+    },
+    {
+      "query_id": 212,
+      "instruction": "has more cats and they are farther from the TV",
+      "description": "multiple cats sitting farther away from the TV, watching the screen",
+      "r0": 4.5
+    }
+  ]
+}

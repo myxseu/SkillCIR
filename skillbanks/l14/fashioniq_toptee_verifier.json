@@ -1,0 +1,13 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "verifier",
+  "dataset": "fashioniq_toptee",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "When an instruction requests a modification to a structural attribute, a candidate displaying the specified feature relative to the reference is valid even if its absolute classification differs from the literal terminology used.",
+    "When an instruction specifies attributes that differ substantially from the reference, a candidate satisfying the stated description is valid even if it lacks visual continuity or resemblance to the original item."
+  ],
+  "examples": [],
+  "source_sha256": "e9a7b8b3ec1f50d1d7c32d7af8f06777c2bca69d6aecf4275192e3b486e79cea"
+}

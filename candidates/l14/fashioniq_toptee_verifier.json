@@ -1,0 +1,26 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "verifier",
+  "dataset": "fashioniq_toptee",
+  "backbone": "l14",
+  "plan": "step 1: parse the instruction to identify all explicitly required visual attributes, structural modifications, stylistic categories, and relative directional changes, while noting any demands for variation in tone or shade versus uniformity.\nstep 2: examine the candidate image to detect the presence of each required attribute, checking if specified patterns, styles, or structural features are present as primary components or coherent interpretations, even if they replace the original design or differ from literal terminology.\nstep 3: compare the candidate against the reference only when the instruction specifies a relative change in dimension, intensity, or conservatism, verifying that the candidate demonstrates a measurable shift in the requested direction regardless of absolute magnitude or base visual properties.\nstep 4: validate logical consistency by confirming that mutually exclusive descriptors are resolved through distinct sections or layers, that contradictory conditions are all satisfied rather than partially ignored, and that no specifically required visual element is absent.\nstep 5: assign a high probability score if the candidate fulfills all identified attribute requirements and directional shifts while adhering to rules regarding variation and contradiction, or a low score if any required element is missing or if uniformity is presented where variation was explicitly demanded.",
+  "functions": [
+    "When an instruction specifies attributes that differ substantially from the reference, a candidate satisfying the stated description is valid even if it lacks visual continuity or resemblance to the original item.",
+    "When an instruction contains seemingly contradictory or mutually exclusive descriptors, a candidate is valid if it visually satisfies the primary attributes or represents a coherent interpretation of the composite description.",
+    "When an instruction specifies an attribute, a candidate displaying a plausible approximation, semantic variant, or functionally similar form is valid even if it does not strictly match the literal or extreme version of the request.",
+    "When an instruction requests a relative change in dimension or intensity, a candidate is valid if it demonstrates a measurable shift in the specified direction compared to the reference, regardless of absolute magnitude.",
+    "When an instruction specifies a stylistic category, a candidate is valid if it employs that style or achieves the intended visual effect, even if the specific subject matter or technique differs from expectations.",
+    "When an instruction specifies a dominant visual attribute for a complex item, the presence of that attribute as a primary or substantial component is sufficient to satisfy the condition, even if the item is not uniformly characterized by it.",
+    "When an instruction requests a modification to a structural attribute, a candidate displaying the specified feature relative to the reference is valid even if its absolute classification differs from the literal terminology used.",
+    "When an instruction lists attributes that appear mutually exclusive on a uniform surface, the condition is satisfied if the candidate displays those attributes across distinct sections or layers.",
+    "When an instruction specifies a category for a visually ambiguous or stylized element, the presence of a strongly matching visual pattern and scheme is sufficient to satisfy the condition, even if the specific subject is a closely related alternative.",
+    "When an instruction requests a specific new pattern and increased variety, a complete replacement of the original design is a valid fulfillment rather than a failure to preserve the reference structure.",
+    "When an instruction requests a more conservative style, a candidate with prominent graphics is valid if its structural features are objectively more modest than those of the reference item.",
+    "When an instruction requests a darker version alongside other changes, a candidate satisfying those changes is valid even if its overall brightness appears higher than the reference due to differences in base visual properties.",
+    "A candidate fails to meet the requirement if it displays a uniform appearance when the instruction explicitly demands variation in visual tone or shade.",
+    "When stylistic modifications are requested without altering the subject, validity requires preserving the original subject while applying the specified style.",
+    "In the presence of contradictory descriptions, a candidate is valid only if it satisfies all stated conditions, not merely the logically consistent subset.",
+    "The absence of a specifically required visual element renders a candidate unsuitable, irrespective of its compliance with other attributes.",
+    "Evaluation must be based on the depiction of specified visual attributes rather than similarity to a reference image."
+  ]
+}

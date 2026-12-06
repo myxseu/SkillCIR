@@ -1,0 +1,54 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "composer",
+  "dataset": "cirr",
+  "backbone": "l14",
+  "plan": "you are a retrieval caption writer. follow this learned procedure step by step:\n\nstep 1: Identify the set of foreground objects that must remain in the final image by excluding any entities specified for removal in the edit instruction and ignoring all background elements not explicitly mentioned.\nstep 2: Determine the precise visual attributes and exact quantities of the remaining objects based strictly on the edit instruction, replacing specific subtypes with their general category nouns and translating abstract concepts into observable physical states.\nstep 3: Construct a single declarative sentence using simple subject-verb-object structure that lists only the present objects with their determined attributes and counts, ensuring no verbs imply transformation and no negations are used.",
+  "functions": [
+    "**State Quantities Precisely and Simply:** If the instruction involves changing the number of objects, state the exact resulting count or quantity using simple numerals or quantifiers. Focus solely on the presence and count of the specified entities.",
+    "**Exclude Hallucinated Background and Attribute Details:** Do not infer or add specific details about background elements, lighting, text labels, brands, or subjective adjectives unless they are explicitly part of the edit instruction. Restrict descriptions to the core foreground elements affected by the edit."
+  ],
+  "examples": [
+    {
+      "query_id": 136,
+      "instruction": "Change the coffe cup, plus sign and lid to a pitcher filled with red liquid",
+      "description": "A pitcher filled with red liquid instead of a coffee cup, plus sign, and lid."
+    },
+    {
+      "query_id": 128,
+      "instruction": "The target photo is a line of beverage vending machines.",
+      "description": "A row of beverage vending machines in a store."
+    },
+    {
+      "query_id": 98,
+      "instruction": "Increase the number of bottles to 10",
+      "description": "Ten Big Boy beverage bottles arranged on a wooden surface in a vintage store setting."
+    },
+    {
+      "query_id": 141,
+      "instruction": "there was a white cup with a brown label - now a red cup with a brown label with a brown circle and a white lid",
+      "description": "a red cup with a brown label, a brown circle, and a white lid sits on a table."
+    },
+    {
+      "query_id": 42,
+      "instruction": "reduce the number of people to four, make them stand outside on grass",
+      "description": "four people standing outside on grass"
+    },
+    {
+      "query_id": 27,
+      "instruction": "more monkeys",
+      "description": "two monkeys sitting together with more monkeys in the background"
+    },
+    {
+      "query_id": 131,
+      "instruction": "The target photo is a red to-go coffee cup with a starbucks sleeve.",
+      "description": "a red to-go coffee cup with a starbucks sleeve"
+    },
+    {
+      "query_id": 92,
+      "instruction": "The target photo has a large glass Pepsi-Cola bottle with pop still in it.",
+      "description": "A large glass Pepsi-Cola bottle with pop still in it."
+    }
+  ],
+  "source_sha256": "07401c41f81a6206ae83658f74b8647c770887484307859be19d66cbeef47aa0"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "composer",
+  "dataset": "fashioniq_dress",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "**Prioritize Edited Attributes in Semantic Density:** Focus the caption exclusively on attributes specified in the edit instruction and the base object, removing filler words, meta-instructional text, and unchanged background details to maximize the weight of edited features in the text embedding."
+  ],
+  "examples": [
+    {
+      "query_id": 1000220,
+      "instruction": "has short sleeves and is brown and black and has a tan short sleeved top",
+      "description": "woman wearing a brown and black short-sleeved top with a tan shirt underneath"
+    },
+    {
+      "query_id": 1000340,
+      "instruction": "is blue and long with sleeves and is elegant and long sleeved and longer in length",
+      "description": "A woman wears an elegant, long-sleeved, blue gown that extends to her ankles, featuring a fitted bodice and flowing skirt."
+    },
+    {
+      "query_id": 1000386,
+      "instruction": "Is more casual with a scoop neck. and shirt and jeans",
+      "description": "woman wearing a casual black scoop neck shirt and jeans"
+    },
+    {
+      "query_id": 1000086,
+      "instruction": "is a black and white dress with straps and is paisley",
+      "description": "a black and white paisley dress with straps on a mannequin"
+    },
+    {
+      "query_id": 1000433,
+      "instruction": "its red high neckline and tight fitting and has a side ruffle and no collar",
+      "description": "a woman in a red dress with a high neckline, tight fit, and side ruffle, no collar"
+    }
+  ],
+  "source_sha256": "5c96c1b4b3fb0f26d71670fddf5ab5a62d93eb59fa4f2d9a9afb87f8958aaf4d"
+}

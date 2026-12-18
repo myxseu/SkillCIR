@@ -12,7 +12,7 @@
 
 </div>
 
-📄 **Paper**: [PDF](SkillCIR_AAAI27.pdf) (arXiv version coming soon)
+📄 **Paper**: [PDF](assets/SkillCIR.pdf) (arXiv version coming soon)
 
 ## 🔥 News
 

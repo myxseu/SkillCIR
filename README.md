@@ -12,8 +12,11 @@
 
 </div>
 
+📄 **Paper**: [PDF](SkillCIR_AAAI27.pdf) (arXiv version coming soon)
+
 ## 🔥 News
 
+- **[2026/12]** Paper PDF is available in this repository.
 - **[2026/12]** Code and the skillbanks used in the paper are released.
 - **[2026/12]** SkillCIR is accepted to AAAI 2027.
 

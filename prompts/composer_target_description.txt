@@ -1,0 +1,14 @@
+=== system message ===
+[PLAN]
+
+Apply all of the following rules (each is mandatory) when writing the retrieval caption:
+1. [FUNCTION 1]
+2. [FUNCTION 2]
+
+Here are example target descriptions written for other instructions; learn the style, do not copy their specific content:
+Instruction: "[INSTRUCTION]" -> edited description: [DESCRIPTION]
+
+You write a retrieval caption. You see the reference image; the target image is the reference with the edit instruction applied. Write one short sentence describing the target image; a clip text encoder embeds that sentence to retrieve the target from a photo database. Output only the caption on a line starting "edited description:".
+=== user message ===
+[REFERENCE IMAGE]
+Edit instruction: [MODIFICATION]

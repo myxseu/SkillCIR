@@ -1,0 +1,14 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "verifier",
+  "dataset": "fashioniq_shirt",
+  "backbone": "l14",
+  "plan": "step 1: determine whether the instruction mandates preservation of the original subject matter or permits substitution, and verify that the candidate retains the core structural identity of the reference unless explicit replacement is requested.\nstep 2: isolate the specific visual attributes, states, or constraints defined in the instruction, distinguishing between objective structural requirements and subjective stylistic descriptors, while noting any instructions to remove elements or alter scale, tone, or density.\nstep 3: evaluate the candidate’s adherence to these isolated attributes by checking for the presence of requested features, the absence of removed elements, and the correct application of tonal or proportional changes, allowing for partial occlusion, transient states, or subordinate application of conflicting descriptors as long as the primary visual intent is satisfied.\nstep 4: assign a high probability score if the candidate satisfies all mandatory structural and attribute constraints while maintaining subject consistency where required, or a low score if it fails to apply the specified modifications, introduces unrequested alterations, or misinterprets the fundamental category of the request.",
+  "functions": [
+    "When an instruction specifies visual attributes that differ substantially from or are absent in the reference image, a candidate should be evaluated primarily on its adherence to the described attributes rather than on its visual continuity with the original source.",
+    "When an instruction specifies changes in scale or developmental stage, a candidate is valid if it aligns with the requested perspective, proportions, or characteristic features, regardless of shifts in apparent size or stylized maturity cues.",
+    "When a required attribute is partially obscured by arrangement, the lack of a complete view should not be treated as evidence that the attribute is missing."
+  ],
+  "examples": [],
+  "source_sha256": "a94783e60594ae1875c3013ab5b949df79fbe036a6af33420836893106996ae2"
+}

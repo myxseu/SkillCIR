@@ -1,0 +1,12 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "composer",
+  "dataset": "circo",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "**Exclude Unspecified Visual Details:** Do not include adjectives for color, texture, material, brand, or specific background objects unless they are explicitly required by the edit instruction. Assume all non-specified attributes are variable to maximize recall."
+  ],
+  "examples": [],
+  "source_sha256": "4477da4fa752f5ff6cd80655b5b07cd01a1ee1cf32492decc3edb783984c6b53"
+}

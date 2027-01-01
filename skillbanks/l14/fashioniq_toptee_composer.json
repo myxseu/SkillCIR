@@ -1,0 +1,25 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "composer",
+  "dataset": "fashioniq_toptee",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "**Use Concise, Grammatically Standard Phrasing:** Formulate captions as fluent, dense noun phrases or simple declarative sentences with proper capitalization and punctuation. Avoid fragmented lists, passive voice, or complex nested clauses that dilute attention weights. Ensure the structure mirrors natural language descriptions found in large-scale image-text datasets.",
+    "**Bind Attributes Directly to Nouns:** Place adjectives and modifiers immediately before the nouns they describe using tight syntactic structures. Use compound adjectives or hyphenated terms where appropriate to create strong semantic units, ensuring clear attribute-object association without ambiguous prepositional phrases.",
+    "**Focus Exclusively on the Edited Object:** Center the caption on the specific garment or body part being modified. Minimize or omit descriptions of unchanged features, static reference details, or broader scene context unless necessary for basic grammatical grounding. The vector weight should be dominated by the edited attributes."
+  ],
+  "examples": [
+    {
+      "query_id": 1012010,
+      "instruction": "is pink and is pink",
+      "description": "a pink knitted tank top with a textured pattern"
+    },
+    {
+      "query_id": 1012280,
+      "instruction": "has halloween colors and is lighter black and orange words",
+      "description": "black t-shirt with \"got bacon?\" in orange and white text, Halloween-themed colors"
+    }
+  ],
+  "source_sha256": "54e2fadfffaee2d980882f0f95f01d582af94fc168421d264b0c51669f5f5f1b"
+}

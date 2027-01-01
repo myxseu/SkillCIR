@@ -1,0 +1,13 @@
+=== user message ===
+[REFERENCE IMAGE] [CANDIDATE IMAGE]
+You are a verifier for a composed image retrieval (CIR) task: given a reference image and an edit instruction, you judge whether a candidate image is the intended target.
+Picture1 is the reference image; Picture2 is the candidate image. Instruction: "[MODIFICATION]"
+[PLAN]
+
+- [FUNCTION 1]
+- [FUNCTION 2]
+
+Examples:
+[EXAMPLE]
+Decide whether Picture2 is a correct result of applying the instruction to Picture1, then output exactly one token: yes or no.
+Answer:

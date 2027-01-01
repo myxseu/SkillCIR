@@ -1,0 +1,258 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "composer",
+  "dataset": "cirr",
+  "backbone": "l14",
+  "plan": "you are a retrieval caption writer. follow this learned procedure step by step:\n\nstep 1: Identify the set of foreground objects that must remain in the final image by excluding any entities specified for removal in the edit instruction and ignoring all background elements not explicitly mentioned.\nstep 2: Determine the precise visual attributes and exact quantities of the remaining objects based strictly on the edit instruction, replacing specific subtypes with their general category nouns and translating abstract concepts into observable physical states.\nstep 3: Construct a single declarative sentence using simple subject-verb-object structure that lists only the present objects with their determined attributes and counts, ensuring no verbs imply transformation and no negations are used.",
+  "functions": [
+    "**Describe the Final Static State:** Formulate the caption as a direct description of the resulting image’s content, ignoring the editing process. Avoid verbs or phrases implying transformation (e.g., \"added,\" \"removed,\" \"replaced\") and instead list only the objects and attributes present in the final scene.",
+    "**Omit Absent Objects Entirely:** If an instruction requires removing an object, exclude all mentions of that object from the caption. Do not use negation (e.g., \"no humans,\" \"without dog\") or comparative phrasing; describe only the remaining elements positively.",
+    "**Use Concrete but General Category Terms:** Replace vague relative descriptors with concrete visual classes. Unless the instruction explicitly specifies a subtype, brand, or unique identifier, use the most general accurate noun (e.g., \"dog\" instead of \"corgi\") to avoid over-constraining the retrieval space.",
+    "**Exclude Hallucinated Background and Attribute Details:** Do not infer or add specific details about background elements, lighting, text labels, brands, or subjective adjectives unless they are explicitly part of the edit instruction. Restrict descriptions to the core foreground elements affected by the edit.",
+    "**Ground Abstract Instructions in Visual Evidence:** Translate abstract conceptual instructions into their concrete visual manifestations. Ensure the caption describes observable physical states rather than internal states or narrative contexts.",
+    "**Prioritize Simple Subject-Verb-Object Structure:** Construct sentences where primary visual subjects are grammatical subjects, keeping modifiers adjacent to their nouns. Avoid complex passive voice, nested clauses, or syntactic structures that dilute semantic focus.",
+    "**State Quantities Precisely and Simply:** If the instruction involves changing the number of objects, state the exact resulting count or quantity using simple numerals or quantifiers. Focus solely on the presence and count of the specified entities."
+  ],
+  "examples": [
+    {
+      "query_id": 1,
+      "instruction": "Fewer paper towels per pack",
+      "description": "A pack of Viva Vantage paper towels with fewer rolls than the original, showing a reduced quantity.",
+      "r0": 0
+    },
+    {
+      "query_id": 27,
+      "instruction": "more monkeys",
+      "description": "two monkeys sitting together with more monkeys in the background",
+      "r0": 0
+    },
+    {
+      "query_id": 35,
+      "instruction": "add one more deer and add some sunlight",
+      "description": "A gazelle stands in a grassy field with another deer added nearby, bathed in bright sunlight.",
+      "r0": 0
+    },
+    {
+      "query_id": 42,
+      "instruction": "reduce the number of people to four, make them stand outside on grass",
+      "description": "four people standing outside on grass",
+      "r0": 0
+    },
+    {
+      "query_id": 53,
+      "instruction": "the dog is barking in the water",
+      "description": "a dog is barking while swimming in shallow water",
+      "r0": 0
+    },
+    {
+      "query_id": 54,
+      "instruction": "the target is a border collie running",
+      "description": "a border collie running through shallow water",
+      "r0": 0
+    },
+    {
+      "query_id": 55,
+      "instruction": "Has two chairs in front of the bed",
+      "description": "A large four-poster bed with ornate canopy and floral drapery, now with two chairs placed in front of it.",
+      "r0": 0
+    },
+    {
+      "query_id": 59,
+      "instruction": "a lonely crab on some little rocks",
+      "description": "a single crab sitting on small rocks",
+      "r0": 0
+    },
+    {
+      "query_id": 72,
+      "instruction": "Change the church interior to a bar, restaurant setting",
+      "description": "The church interior has been transformed into a cozy bar and restaurant with wooden tables, dim lighting, and patrons enjoying drinks.",
+      "r0": 0
+    },
+    {
+      "query_id": 75,
+      "instruction": "Outer patio with mosaic in the middle of the ground and church in the back",
+      "description": "A modern building with a curved glass facade and black metal gate, featuring an outer patio with a mosaic in the middle of the ground and a church visible in the background.",
+      "r0": 0
+    },
+    {
+      "query_id": 83,
+      "instruction": "Animals stand on the road with green trees and blue sky in back.",
+      "description": "Several antelopes stand on a road with green trees and a blue sky in the background.",
+      "r0": 0
+    },
+    {
+      "query_id": 85,
+      "instruction": "The target photo has three antelopes in a wooded area looking at the camera.",
+      "description": "Three antelopes in a wooded area looking at the camera.",
+      "r0": 0
+    },
+    {
+      "query_id": 86,
+      "instruction": "The target photo has two antelopes, one in front of the other, in a grassy area near a tree line.",
+      "description": "Two antelopes stand in a grassy area near a tree line, one in front of the other.",
+      "r0": 0
+    },
+    {
+      "query_id": 89,
+      "instruction": "animals facing to camera and  standing in a different place",
+      "description": "a group of antelopes now facing the camera, standing in a different spot on the hillside.",
+      "r0": 0
+    },
+    {
+      "query_id": 90,
+      "instruction": "The target photo has two antelopes standing one in front of the other in a grassy area.",
+      "description": "Two antelopes stand one in front of the other in a grassy area.",
+      "r0": 0
+    },
+    {
+      "query_id": 91,
+      "instruction": "The target photo is a close up of the label with the name of the beverage and the face of a woman printed in red and white.",
+      "description": "close-up of a Pepsi can label featuring \"Raging Razzberry\" in red and white text with a woman's face printed on it",
+      "r0": 0
+    },
+    {
+      "query_id": 92,
+      "instruction": "The target photo has a large glass Pepsi-Cola bottle with pop still in it.",
+      "description": "A large glass Pepsi-Cola bottle with pop still in it.",
+      "r0": 0
+    },
+    {
+      "query_id": 93,
+      "instruction": "the target is a pepsi can",
+      "description": "a pepsi can with a purple and white label featuring the brand name and logo",
+      "r0": 0
+    },
+    {
+      "query_id": 94,
+      "instruction": "the target is a pepsi bottle",
+      "description": "a pepsi bottle with a raging razzberry flavor label",
+      "r0": 0
+    },
+    {
+      "query_id": 96,
+      "instruction": "Change the can to a multipack of 6 kitchen rolls",
+      "description": "A multipack of six kitchen rolls instead of a Pepsi can.",
+      "r0": 0
+    },
+    {
+      "query_id": 98,
+      "instruction": "Increase the number of bottles to 10",
+      "description": "Ten Big Boy beverage bottles arranged on a wooden surface in a vintage store setting.",
+      "r0": 0
+    },
+    {
+      "query_id": 101,
+      "instruction": "two bottles are identical, and in the middle one pepsi bottle",
+      "description": "three vintage soda bottles on a lace doily, with two identical Pepsi-Cola bottles flanking a central green Vess Cola bottle.",
+      "r0": 0
+    },
+    {
+      "query_id": 102,
+      "instruction": "Include entire crate of bottles, must all be of same brand, include cardboard box",
+      "description": "A crate of identical Pepsi bottles, all with red labels, sits inside a cardboard box.",
+      "r0": 0
+    },
+    {
+      "query_id": 105,
+      "instruction": "Change to a similar but brighter blue coloured pencil case, photograph taken same angle",
+      "description": "A similar blue patterned pencil case with brighter blue tones, photographed from the same angle.",
+      "r0": 0
+    },
+    {
+      "query_id": 108,
+      "instruction": "The target photo is a navy blue toiletries bag with red trim and a rose logo.",
+      "description": "A navy blue toiletries bag with red trim and a rose logo, zipped open to show its interior.",
+      "r0": 0
+    },
+    {
+      "query_id": 109,
+      "instruction": "The target photo has a single pouch with a black, blue, and gray squares pattern of varying shades.",
+      "description": "A single pouch with a black, blue, and gray squares pattern of varying shades, zipped open to reveal a teal interior.",
+      "r0": 0
+    },
+    {
+      "query_id": 114,
+      "instruction": "Unlike the Reference Image, I want the Target Image to show a set of three glass soda bottles. The Target Image shows three glass soda bottles that are each from a different brand of soda.",
+      "description": "Three glass soda bottles, each from a different brand, arranged together.",
+      "r0": 0
+    },
+    {
+      "query_id": 115,
+      "instruction": "Unlike the Reference Image, I want the Target Image to show a card and letter isle at a store. The Target Image only shows one side of the isle, and does not show the whole store.",
+      "description": "A single side of a store aisle displaying cards and letters, with shelves stocked with colorful stationery items.",
+      "r0": 0
+    },
+    {
+      "query_id": 119,
+      "instruction": "Cat sits in front of white dog.",
+      "description": "A black cat sits in front of a white dog on a red bed.",
+      "r0": 0
+    },
+    {
+      "query_id": 126,
+      "instruction": "The target photo is of a sticker display in a store.",
+      "description": "A sticker display in a store with various colorful stickers arranged on a counter.",
+      "r0": 0
+    },
+    {
+      "query_id": 127,
+      "instruction": "The target photo is of a bookstore with books from floor to ceiling with books stacked on tables and benches.",
+      "description": "A bookstore with books stacked floor to ceiling and on tables and benches.",
+      "r0": 0
+    },
+    {
+      "query_id": 128,
+      "instruction": "The target photo is a line of beverage vending machines.",
+      "description": "A row of beverage vending machines in a store.",
+      "r0": 0
+    },
+    {
+      "query_id": 129,
+      "instruction": "The target photo is of a book store from the view of the aisle with no tables in the middle of the aisle.",
+      "description": "A bookstore aisle view with no tables in the middle, shelves stocked with books on both sides.",
+      "r0": 0
+    },
+    {
+      "query_id": 131,
+      "instruction": "The target photo is a red to-go coffee cup with a starbucks sleeve.",
+      "description": "a red to-go coffee cup with a starbucks sleeve",
+      "r0": 0
+    },
+    {
+      "query_id": 135,
+      "instruction": "Change the bottle to a coffee cup, remove any of the background details and replace with white. Add a plus sign and the lid to the right of the cup",
+      "description": "A coffee cup with a plus sign and lid sits on a white surface, replacing the original bottle and background.",
+      "r0": 0
+    },
+    {
+      "query_id": 136,
+      "instruction": "Change the coffe cup, plus sign and lid to a pitcher filled with red liquid",
+      "description": "A pitcher filled with red liquid instead of a coffee cup, plus sign, and lid.",
+      "r0": 0
+    },
+    {
+      "query_id": 137,
+      "instruction": "Change the pitcher to a red coffee cup with the lid attached",
+      "description": "A red coffee cup with lid attached, replacing the pitcher, sits on the counter where the lemon-strawberry infused water was previously displayed.",
+      "r0": 0
+    },
+    {
+      "query_id": 140,
+      "instruction": "there was a white cup with a brown label - now a tall burgundy cup with stars with a brown label and a white lid",
+      "description": "a tall burgundy Starbucks cup with white stars on the label and a white lid, sitting on a wooden table.",
+      "r0": 0
+    },
+    {
+      "query_id": 141,
+      "instruction": "there was a white cup with a brown label - now a red cup with a brown label with a brown circle and a white lid",
+      "description": "a red cup with a brown label, a brown circle, and a white lid sits on a table.",
+      "r0": 0
+    },
+    {
+      "query_id": 143,
+      "instruction": "there was now a tall burgundy glass with stars - now two glasses, brown and red, with the inscriptions",
+      "description": "two glasses, one brown and one red, both adorned with stars and inscriptions, sit on a table.",
+      "r0": 0
+    }
+  ]
+}

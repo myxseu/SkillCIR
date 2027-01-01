@@ -1,0 +1,14 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "verifier",
+  "dataset": "fashioniq_dress",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "When an instruction specifies attributes that differ substantially from the reference, a candidate satisfying those described attributes is valid even if it lacks visual continuity or similarity with the original source.",
+    "When an instruction uses a comparative term to request a specific attribute, a candidate demonstrating the stated directional change relative to the reference is valid even if the magnitude of the change is modest.",
+    "When an instruction requests a specific structural attribute, a candidate featuring that attribute is compliant even if decorative elements create a conflicting visual impression."
+  ],
+  "examples": [],
+  "source_sha256": "66a66c8377ca2d0a3d0a7ae059addedbd2d3a2a5f18262950c67b407e098c11b"
+}

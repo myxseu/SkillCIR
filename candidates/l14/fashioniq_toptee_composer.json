@@ -1,0 +1,258 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "composer",
+  "dataset": "fashioniq_toptee",
+  "backbone": "l14",
+  "plan": "you are a retrieval caption writer. follow this learned procedure step by step:\n\nstep 1: Identify the specific object or region targeted by the edit instruction and isolate its invariant visual properties from the reference image, strictly ignoring any background, pose, or unrelated attributes not mentioned in the instruction.\nstep 2: Translate the edit instruction into a set of absolute, positive visual descriptors, converting any negative constraints or comparative terms into concrete attributes while abstracting any text or complex graphics into general visual properties like color and density.\nstep 3: Construct a dense noun phrase by binding the new descriptors directly to the target object using tight syntactic structures, ensuring high-salience vocabulary is used and omitting any hallucinated details or unspecified context.\nstep 4: Refine the phrase for grammatical fluency and conciseness, removing passive voice or fragmented lists to ensure the vector weight focuses exclusively on the edited attributes, then output the result.",
+  "functions": [
+    "**Describe Only the Final Visual State:** Convert all comparative, negative, or process-oriented instructions into absolute, positive visual descriptors of the target image. Never reference the original image, the editing process, or what is absent; describe only what is present.",
+    "**Exclude Unspecified Context and Hallucinations:** Strictly omit details not explicitly mentioned in the edit instruction or clearly invariant in the reference image. Do not add specific background elements, poses, facial expressions, accessories, or secondary clothing items unless they are part of the edit scope. Avoid hallucinating specific patterns, logos, or textures when the instruction is generic.",
+    "**Bind Attributes Directly to Nouns:** Place adjectives and modifiers immediately before the nouns they describe using tight syntactic structures. Use compound adjectives or hyphenated terms where appropriate to create strong semantic units, ensuring clear attribute-object association without ambiguous prepositional phrases.",
+    "**Prioritize Concrete, High-Salience Vocabulary:** Replace vague, subjective, or abstract terms with specific, visually verifiable descriptors. Use standard fashion and object terminology consistent with common training data distributions, and translate abstract style instructions into their most likely concrete visual correlates.",
+    "**Focus Exclusively on the Edited Object:** Center the caption on the specific garment or body part being modified. Minimize or omit descriptions of unchanged features, static reference details, or broader scene context unless necessary for basic grammatical grounding. The vector weight should be dominated by the edited attributes.",
+    "**Abstract Text and Graphics Content:** If the edit involves text or complex graphics, describe their visual properties (color, density, placement, general theme) rather than transcribing exact words or identifying specific niche icons unless explicitly instructed. This prevents brittle matching failures due to minor OCR or design variations in target images.",
+    "**Use Concise, Grammatically Standard Phrasing:** Formulate captions as fluent, dense noun phrases or simple declarative sentences with proper capitalization and punctuation. Avoid fragmented lists, passive voice, or complex nested clauses that dilute attention weights. Ensure the structure mirrors natural language descriptions found in large-scale image-text datasets."
+  ],
+  "examples": [
+    {
+      "query_id": 1011975,
+      "instruction": "It is a grey shirt with green letters. and has pawn star on it",
+      "description": "A grey shirt with green letters reading \"HOMURA AKEMI\" and a pawn star design featuring a purple-haired anime character.",
+      "r0": 0
+    },
+    {
+      "query_id": 1011989,
+      "instruction": "has a different dog and has a white and black graphic detail",
+      "description": "white t-shirt with a different dog graphic and white and black design details",
+      "r0": 0
+    },
+    {
+      "query_id": 1011993,
+      "instruction": "Is less wordy and has a red and blue flag graphic",
+      "description": "A purple t-shirt with a red and blue flag graphic and the text \"Loving my kinks, coils, and curls\" in white.",
+      "r0": 0
+    },
+    {
+      "query_id": 1011995,
+      "instruction": "has longer sleeves with leopard print and is sheer with an animal print",
+      "description": "A white sheer blouse with leopard print long sleeves and a denim collar, displayed on a mannequin.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012010,
+      "instruction": "is pink and is pink",
+      "description": "a pink knitted tank top with a textured pattern",
+      "r0": 0
+    },
+    {
+      "query_id": 1012013,
+      "instruction": "has long sleeves and is red and is red with longer sleeves",
+      "description": "a person wearing a red long-sleeved shirt with a golden hammer and sickle and star emblem and \"CCCP\" text.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012023,
+      "instruction": "has no sleeves and has a sexy bow and it is animal print and had no sleeve",
+      "description": "a black animal print crop top with a sexy bow and no sleeves",
+      "r0": 0
+    },
+    {
+      "query_id": 1012043,
+      "instruction": "Is more whimsical and is sleeveless and black",
+      "description": "A whimsical sleeveless black t-shirt with the colorful text \"BE YOU\" on the front.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012049,
+      "instruction": "The shirt is sleeveless and dark gray. and is sleeveless and has small logo",
+      "description": "A dark gray sleeveless shirt with a small logo and the text \"YOUR WORKOUT IS MY WARM-UP\" in black.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012052,
+      "instruction": "The tank top is white with green stripes. and has green and white stripes",
+      "description": "A woman wearing a white tank top with green stripes and green and white striped accents, paired with blue jeans.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012062,
+      "instruction": "The shirt is black with The Dogfather. and is black",
+      "description": "A woman wears a black t-shirt with \"The Dogfather\" text and a dog bone graphic.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012111,
+      "instruction": "is a shiny green with long sleeves and is long sleeved and satin green",
+      "description": "woman wearing a shiny green satin long-sleeved top with black lace trim",
+      "r0": 0
+    },
+    {
+      "query_id": 1012132,
+      "instruction": "The shirt has capped sleeves and white in color. and has longer sleeves and is white",
+      "description": "A white tank top with capped sleeves and longer sleeves.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012163,
+      "instruction": "is white and has a deer on it and is white with brown image",
+      "description": "a white tank top with a brown deer print",
+      "r0": 0
+    },
+    {
+      "query_id": 1012174,
+      "instruction": "The dress is black in color with no sleeves. and is black dress with sleeves",
+      "description": "A woman in a black sleeveless dress with a flared skirt, posing with arms extended.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012177,
+      "instruction": "is multicolored and simple. and is white with multicolored sleeves",
+      "description": "A white blouse with multicolored sleeves and a simple design.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012178,
+      "instruction": "is beige with bunnies and is  a cream sweatshirt with cartoon design",
+      "description": "a beige cream sweatshirt with a cartoon bunny design",
+      "r0": 0
+    },
+    {
+      "query_id": 1012179,
+      "instruction": "is black with pink floral designs and stretch v neck in brown floral with no buttons",
+      "description": "woman wearing a black stretch v-neck top with pink floral designs, paired with brown floral pants and no buttons.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012183,
+      "instruction": "It is a white blouse with solid color. and white 3/4 sleeve button up round neck",
+      "description": "A woman wearing a white solid color button-up blouse with 3/4 sleeves and a round neck, paired with white pants and sandals.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012206,
+      "instruction": "The shirt is black with leopard print pockets. and button up",
+      "description": "A woman wears a black button-up shirt with leopard print pockets, paired with a white skirt and black leggings.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012224,
+      "instruction": "has an image of mickey mouse in black and white and is black and white with short sleeves",
+      "description": "black and white Mickey Mouse graphic on a black short-sleeved shirt",
+      "r0": 0
+    },
+    {
+      "query_id": 1012236,
+      "instruction": "has a horsw and is blue with image",
+      "description": "a blue t-shirt with a horse image and the text \"#RiseUp\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1012244,
+      "instruction": "is deeply green and less shiny and is green and branded with pop culture",
+      "description": "a deeply green, less shiny t-shirt branded with pop culture featuring a white graphic of a bearded man's portrait.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012255,
+      "instruction": "The tank top is black with white writing. and Has narrower straps and is more upscale",
+      "description": "A black tank top with white writing, featuring narrower straps and a more upscale design.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012257,
+      "instruction": "has a darker color and a different print and is short sleeved and black",
+      "description": "black short-sleeved t-shirt with a darker, different print reading \"ZOMBIE SLAYER\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1012271,
+      "instruction": "is brown and more slouched and It is brown",
+      "description": "A woman wearing a brown, slouched tank top with a draped neckline and dark jeans.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012278,
+      "instruction": "has a vneck and is blue with green trim",
+      "description": "woman wearing a blue v-neck top with green trim and jeans",
+      "r0": 0
+    },
+    {
+      "query_id": 1012280,
+      "instruction": "has halloween colors and is lighter black and orange words",
+      "description": "black t-shirt with \"got bacon?\" in orange and white text, Halloween-themed colors",
+      "r0": 0
+    },
+    {
+      "query_id": 1012297,
+      "instruction": "The short sleeve shirt is white in color. and has a collar and is white",
+      "description": "A woman wearing a white short sleeve shirt with a collar and light gray pants.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012314,
+      "instruction": "ia purple with black words and is a lighter purple color.",
+      "description": "a light purple t-shirt with black text that reads \"WINE. (n) - a hug in a glass.\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1012336,
+      "instruction": "The shirt is blue with red writing. and is a blue crew neck with red boston branding.",
+      "description": "A man wears a blue crew neck t-shirt with red \"Boston\" branding and the words \"Strength Pride Unity\" below it.",
+      "r0": 0
+    },
+    {
+      "query_id": 1012337,
+      "instruction": "is white colored with image of football and is white t-shirt with soccer ball on front",
+      "description": "white t-shirt with soccer ball graphic on front",
+      "r0": 0
+    },
+    {
+      "query_id": 1012346,
+      "instruction": "has longer sleeves and a bigger image and is purple with long sleeves",
+      "description": "a purple t-shirt with long sleeves and a larger graphic that reads \"Diamonds & Tattoos Are Forever\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1012351,
+      "instruction": "The shirt is black with sloths. and is a black tee with separate print.",
+      "description": "black tee with separate print of sloths",
+      "r0": 0
+    },
+    {
+      "query_id": 1012355,
+      "instruction": "The shirt is green in color with a shamrock. and has smaller graphic",
+      "description": "A green t-shirt with a small shamrock graphic that says \"Kiss Me I'm Irish\"",
+      "r0": 0
+    },
+    {
+      "query_id": 1012361,
+      "instruction": "is lighter and Is yellow with a giraffe themed design",
+      "description": "a light yellow blouse with a giraffe-themed pattern displayed on a mannequin",
+      "r0": 0
+    },
+    {
+      "query_id": 1012374,
+      "instruction": "white with an eiffel tower on front and has Eiffel tower and Christmas colors",
+      "description": "white sweater with Eiffel tower design and Christmas colors",
+      "r0": 0
+    },
+    {
+      "query_id": 1012390,
+      "instruction": "is yellow with buttons down and is yellow colored",
+      "description": "a yellow polo shirt with buttons down and yellow colored",
+      "r0": 0
+    },
+    {
+      "query_id": 1012411,
+      "instruction": "has a lighter black color with scissors and has a scissors design on the front",
+      "description": "black t-shirt with lighter black scissors design on front",
+      "r0": 0
+    },
+    {
+      "query_id": 1012413,
+      "instruction": "is more girl and Desired item is pink with v-neck and full Minnie Mouse",
+      "description": "girl wearing pink v-neck shirt with full Minnie Mouse design",
+      "r0": 0
+    }
+  ]
+}

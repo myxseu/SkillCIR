@@ -1,0 +1,13 @@
+{
+  "schema": "skillcir-skillbank-v2",
+  "role": "verifier",
+  "dataset": "cirr",
+  "backbone": "l14",
+  "plan": null,
+  "functions": [
+    "When an instruction requests a visual element or detail that is absent from the reference image, the target candidate should be evaluated on its fulfillment of the requested description rather than its visual continuity with the original background or composition.",
+    "When an instruction requests a relative change in position or quantity, satisfying the condition may be achieved through a shift in state or context rather than by meeting a strict literal threshold of distance or number."
+  ],
+  "examples": [],
+  "source_sha256": "acf8e662413d5959ba914fa16ae0a7528248ea23b65ed659e9bd931d50aff3e7"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "skillcir-candidates-v1",
+  "role": "verifier",
+  "dataset": "fashioniq_shirt",
+  "backbone": "l14",
+  "plan": "step 1: determine whether the instruction mandates preservation of the original subject matter or permits substitution, and verify that the candidate retains the core structural identity of the reference unless explicit replacement is requested.\nstep 2: isolate the specific visual attributes, states, or constraints defined in the instruction, distinguishing between objective structural requirements and subjective stylistic descriptors, while noting any instructions to remove elements or alter scale, tone, or density.\nstep 3: evaluate the candidate’s adherence to these isolated attributes by checking for the presence of requested features, the absence of removed elements, and the correct application of tonal or proportional changes, allowing for partial occlusion, transient states, or subordinate application of conflicting descriptors as long as the primary visual intent is satisfied.\nstep 4: assign a high probability score if the candidate satisfies all mandatory structural and attribute constraints while maintaining subject consistency where required, or a low score if it fails to apply the specified modifications, introduces unrequested alterations, or misinterprets the fundamental category of the request.",
+  "functions": [
+    "When an instruction specifies visual attributes that differ substantially from or are absent in the reference image, a candidate should be evaluated primarily on its adherence to the described attributes rather than on its visual continuity with the original source.",
+    "When an instruction uses subjective, ambiguous, or overlapping descriptors, a candidate should be considered valid if it objectively satisfies the core structural constraints and functional intent of the description, even if specific stylistic interpretations vary.",
+    "When an instruction contains seemingly contradictory or comparative descriptors, a candidate may be accepted if it satisfies the primary visual intent, allowing attributes to apply to subordinate elements or acknowledging that not all descriptors must apply simultaneously to the whole.",
+    "When an instruction pairs conflicting tonal or pattern requirements, a candidate is valid if the conflicting attribute applies to specific graphic elements or structural necessities rather than contradicting the overall base appearance.",
+    "When an instruction specifies changes in scale or developmental stage, a candidate is valid if it aligns with the requested perspective, proportions, or characteristic features, regardless of shifts in apparent size or stylized maturity cues.",
+    "When an instruction specifies only attribute modifications, the candidate is valid if it applies the requested changes while retaining all other original visual elements without unrequested alterations.",
+    "When an instruction implies preservation of the reference subject while modifying a visual attribute, the candidate is invalid if it replaces the original subject matter with different or unrelated elements.",
+    "When an instruction requests simplicity alongside variation, a candidate is valid if individual units remain simple while the set as a whole exhibits diverse attributes.",
+    "When an instruction uses a generic descriptor, a candidate displaying a specific subtype or stylized variation is valid if it aligns with the fundamental category and relative characteristics of the request.",
+    "When a required attribute is partially obscured by arrangement, the lack of a complete view should not be treated as evidence that the attribute is missing.",
+    "When an instruction specifies a transient state, the presence of that state satisfies the condition even if it contrasts with the item's inherent design.",
+    "When an instruction requests a specific structural attribute, its presence in a modified or adjustable state satisfies the requirement regardless of its current appearance.",
+    "When an instruction requests increased density alongside bolder features, a candidate is valid if it achieves boldness through large visual areas while simultaneously incorporating finer details to fulfill the density requirement.",
+    "When an instruction specifies reduced visual variety alongside a concrete feature, a candidate is valid if the feature appears on a simpler background, even if remaining elements are distinct.",
+    "When an instruction describes having less of a specific element present in the reference, the condition is satisfied by the absence or removal of that element rather than requiring the candidate to remain a modified version of it.",
+    "When an instruction specifies visual attributes without defining semantic content, the candidate satisfies the condition if the depicted subject matter remains consistent with the reference image rather than merely matching the described style.",
+    "When an instruction specifies a particular named entity, the candidate satisfies the condition only if the visual content clearly depicts that specific subject, regardless of whether other descriptive attributes match.",
+    "When an instruction specifies visual attributes without requesting a change in subject matter, the candidate is valid only if it retains the original design content.",
+    "When an instruction specifies a change in brightness or tone, the candidate is evaluated on its actual visual lightness rather than being accepted based solely on a change in physical form or object category."
+  ]
+}
